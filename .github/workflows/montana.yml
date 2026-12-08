@@ -1,0 +1,57 @@
+name: Build lk2nd for Moto G5S (montana)
+
+on:
+  push:
+    branches:
+      - montana-dim
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - montana-dim
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: lk2nd-msm8952
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            gcc-arm-none-eabi \
+            libnewlib-arm-none-eabi \
+            device-tree-compiler \
+            libfdt-dev \
+            python3
+
+      - name: Build lk2nd
+        run: |
+          make -j"$(nproc)" TOOLCHAIN_PREFIX=arm-none-eabi- lk2nd-msm8952
+
+      - name: Show image information
+        run: |
+          ls -l build-lk2nd-msm8952/lk2nd.img
+          sha256sum build-lk2nd-msm8952/lk2nd.img
+
+      - name: Upload lk2nd image
+        uses: actions/upload-artifact@v4
+        with:
+          name: lk2nd-msm8952-montana-${{ github.sha }}
+          path: build-lk2nd-msm8952/lk2nd.img
+          if-no-files-found: error
+
+      - name: Attach image to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build-lk2nd-msm8952/lk2nd.img
+          generate_release_notes: true

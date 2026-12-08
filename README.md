@@ -1,5 +1,11 @@
 ![An image of multiple devices showing lk2nd menu](Documentation/.assets/header.jpg)
 
+> [!NOTE]
+> This fork's `montana-dim` branch adds an optional dimmed backlight and
+> dimmed fbcon colors for the Motorola Moto G5S (montana). See
+> [README.montana-dim.md](README.montana-dim.md) for the build, download and
+> flashing instructions. The rest of this README is upstream lk2nd.
+
 # lk2nd
 lk2nd is a custom bootloader for many different devices based on Qualcomm
 system-on-chips (SoCs), including smartphones, tablets, smartwatches and a few
