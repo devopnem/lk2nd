@@ -81,6 +81,7 @@
 		lk2nd,match-device = "montana";
 
 		lk2nd,dtb-files = "msm8937-motorola-montana";
+		lk2nd,backlight-percent = <15>;
 
 		lk2nd,match-panel;
 		panel {

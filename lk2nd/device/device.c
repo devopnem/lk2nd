@@ -12,6 +12,7 @@
 #include <lk2nd/panel.h>
 #include <lk2nd/util/lkfdt.h>
 
+#include "backlight.h"
 #include "device.h"
 #include "sdhc.h"
 
@@ -120,6 +121,9 @@ static void parse_dtb(const void *dtb)
 		lk2nd_dev.compatible = strndup(val, len);
 	else
 		dprintf(CRITICAL, "Failed to read 'compatible': %d\n", len);
+
+	/* Apply the backlight setting as early as possible */
+	lk2nd_backlight_init(dtb, node);
 
 	val = fdt_getprop(dtb, node, "model", &len);
 	if (val && len > 0)

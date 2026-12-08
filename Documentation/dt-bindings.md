@@ -172,6 +172,20 @@ them in the device node and lk2nd will use them instead of autodetecting.
 	qcom,board-id = <0xCE08FF01 1>;
 ```
 
+### Backlight brightness
+
+On devices with a QPNP WLED backlight, the brightness can be limited while
+lk2nd is running. This is useful when the stock bootloader leaves the
+backlight at full brightness in the boot menu:
+
+```
+	lk2nd,backlight-percent = <15>;
+```
+
+The value is a percentage in the range 1-100. Only the WLED brightness and
+SYNC registers are updated; the current limit, OVP, CABC and LAB/IBB setup
+done by the previous bootloader is left untouched.
+
 ### Single-key navigation
 
 On some devices, such as smartwatches, there is only one key available for
