@@ -55,20 +55,20 @@ struct fb_color {
 static struct fbcon_config *config = NULL;
 
 #define RGB565_BLACK		0x0000
-#define RGB565_WHITE		0xffff
+#define RGB565_WHITE		0x8410
 #define RGB565_CYAN		0x07ff
 #define RGB565_BLUE		0x001f
-#define RGB565_SILVER		0xc618
+#define RGB565_SILVER		0x630c
 #define RGB565_YELLOW		0xffe0
 #define RGB565_ORANGE		0xfd20
 #define RGB565_RED		0xf800
 #define RGB565_GREEN		0x3666
 
 #define RGB888_BLACK            0x000000
-#define RGB888_WHITE            0xffffff
+#define RGB888_WHITE            0x808080
 #define RGB888_CYAN             0x00ffff
 #define RGB888_BLUE             0x0000FF
-#define RGB888_SILVER           0xc0c0c0
+#define RGB888_SILVER           0x606060
 #define RGB888_YELLOW           0xffff00
 #define RGB888_ORANGE           0xffa500
 #define RGB888_RED              0xff0000
